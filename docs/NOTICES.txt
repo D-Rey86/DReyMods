@@ -1,0 +1,28 @@
+D-Rey Mods 1.1.0
+Copyright (C) 2026 D-Rey86
+
+D-Rey Mods is free software under the GNU General Public License version 3.
+It comes without warranty. See LICENSE.txt. The corresponding launcher
+source and build instructions are included in Source.
+
+The launcher includes StoreDiscovery.ps1 and Uninstall-Metro2033ReduxVR.ps1
+from D-Rey86/Metro2033ReduxVR v0.1.0-beta.9. DRey-Metro.ps1 adapts that
+release's ModMaintenance.ps1 and profile selection for verified staging,
+older public releases and operation from the universal launcher. Changes
+dated December 17, 2026. The release fingerprints come from public archives.
+https://github.com/D-Rey86/Metro2033ReduxVR/releases/tag/v0.1.0-beta.9
+See Metro/LICENSE.txt and the launcher source under src/Metro.
+
+Microsoft .NET and Windows Desktop runtime 10.0.16 for Windows x64
+Copyright (c) .NET Foundation and Contributors
+These runtime components retain their own licenses. See Licenses for
+the MIT license texts and third-party notices.
+
+Steam library artwork is read locally when available. The launcher ships
+original fallback illustrations. Game names and trademarks belong to their
+respective owners. No game executable, VR runtime or Steam artwork is
+redistributed with the standalone launcher.
+
+Any separately included player ZIP retains its own license, instructions,
+dependencies and notices. See the mod's README and license files inside
+that archive. Obtain separate mod sources from its corresponding release.

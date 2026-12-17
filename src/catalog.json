@@ -1,0 +1,232 @@
+[
+  {
+    "Id": 0,
+    "Tag": "v0.1.0-beta.9",
+    "Comp": false,
+    "Name": "Metro2033ReduxVR-v0.1.0-beta.9.zip",
+    "Sha": "EFD919583706BCB71D2DFCE1433DBB37A487D90D399784A2F8DA2433CD9FF05C",
+    "Key": "DD546788B0C40B0614CF51054B9410D5791B635978877E27B8AA35D3FC340444",
+    "Size": 285817491,
+    "Current": true
+  },
+  {
+    "Id": 0,
+    "Tag": "v0.1.0-beta.8",
+    "Comp": false,
+    "Name": "Metro2033ReduxVR-v0.1.0-beta.8.zip",
+    "Sha": "4750D4F4CDE2CA3BC97A3C2D00F5C7E3E0815DEEF5A512DD0060D2C3478030F5",
+    "Key": "00AF5B0972E318B6751B493786189138C14720D44FDF2A3DC94EF089421E1D0E",
+    "Size": 285692483,
+    "Current": false
+  },
+  {
+    "Id": 1,
+    "Tag": "v0.1.0",
+    "Comp": false,
+    "Name": "SupermarketSimulatorVR-0.1.0.zip",
+    "Sha": "BFC69EDA6BE030A244C1723540D7B56E92A1BF66973CFCE590A733644FF3627D",
+    "Key": "353E79D285C5A876282343B81B8FA37FDD22C24D4E227F6EBF966750C7B28BC8",
+    "Size": 36556232,
+    "Current": true
+  },
+  {
+    "Id": 2,
+    "Tag": "v1.1.0",
+    "Comp": false,
+    "Name": "CulticVR-1.1.0-windows-x64.zip",
+    "Sha": "A23DA5DF794A0026246CADB4BE8DEF9E7E14B393E5C2634AAD9F15B68B1779F7",
+    "Key": "37AE1C02312E8F59E29E6928C50FD145C15943A361C01469B49CDA982CE84C7B",
+    "Size": 3310104,
+    "Current": true
+  },
+  {
+    "Id": 2,
+    "Tag": "v1.0.0",
+    "Comp": false,
+    "Name": "CulticVR-1.0.0-windows-x64.zip",
+    "Sha": "4E9E199721409B23A967E2AAF2BDF2B7938BCD2AB5819CBC697B10C48C3E1A5A",
+    "Key": "9EDBEF8779B09BC78A1777FFE65EF6E145C5B341830FA2E462814C9626798BC3",
+    "Size": 3190588,
+    "Current": false
+  },
+  {
+    "Id": 3,
+    "Tag": "v1.0.1",
+    "Comp": true,
+    "Name": "IKnowAGuyVR-Companion-1.0.1.zip",
+    "Sha": "216D2C9F86229E5352B9653900DBEB247E99876E6E618CE596825BB3C217373B",
+    "Key": "BF05C1D611539F5A0C1BA13FD10B2B69723704FC05544A3CC090A60B58E3D69C",
+    "Size": 38699784,
+    "Current": true
+  },
+  {
+    "Id": 3,
+    "Tag": "v1.0.1",
+    "Comp": false,
+    "Name": "IKnowAGuyVR-VR-1.0.1.zip",
+    "Sha": "245AE5166D62757637C5046AF3A7ECC277B4B5313B0FC8D25145CF2478C8D76D",
+    "Key": "84F21566825F0210D720BEFDF5124115377791BC2DE5E2DF6BBE48E419545EE2",
+    "Size": 39971763,
+    "Current": true
+  },
+  {
+    "Id": 3,
+    "Tag": "v1.0.0",
+    "Comp": true,
+    "Name": "IKnowAGuyVR-Companion-1.0.0.zip",
+    "Sha": "D1DD8BB173667CC74BF625330C34CB1BA6B028606DC6530C4EE3595AED034D89",
+    "Key": "571596B388F835312635FF8F8FD8EFCD1CDAA195BBA20054395AD182CB016D4E",
+    "Size": 45142,
+    "Current": false
+  },
+  {
+    "Id": 3,
+    "Tag": "v1.0.0",
+    "Comp": false,
+    "Name": "IKnowAGuyVR-VR-1.0.0.zip",
+    "Sha": "1CC0A7B8DB23D507E6ACD1A0261FD72E37197B4E44B630307233AF31F7AF40F2",
+    "Key": "B3B1C2B3DED85B66F6813441A000F29CAA9B6BFB2CCF04C076C79C5A91B731CA",
+    "Size": 193531,
+    "Current": false
+  },
+  {
+    "Id": 4,
+    "Tag": "v0.1.0-beta.1",
+    "Comp": false,
+    "Name": "PC2VR-v0.1.0-beta.1.zip",
+    "Sha": "484294E18DA6D180A38CB62FE7EDB11593C301839ECB3354D8A6F44EC08CCB51",
+    "Key": "1F65660F2E484CBBA9B960B7EC7F4DA67051EEBD73DDFFDE66F55E1BC68F3D56",
+    "Size": 14508740,
+    "Current": true
+  },
+  {
+    "Id": 4,
+    "Tag": "v0.1.0-alpha.2",
+    "Comp": false,
+    "Name": "PC2VR-v0.1.0-alpha.2.zip",
+    "Sha": "12939D958F75BEE5D003FE8A448F73CD5F8418EBD072498C08623EBBCFE48CAA",
+    "Key": "DAE0394B661173FB697B25BAB7049F0854D9CFF9BC75BD6C9486919E5824CEB7",
+    "Size": 14254591,
+    "Current": false
+  },
+  {
+    "Id": 0,
+    "Tag": "v0.1.0-beta.7",
+    "Comp": false,
+    "Name": "Metro2033ReduxVR-v0.1.0-beta.7.zip",
+    "Sha": "8E1D38F63A66CEDAA6892F863D94F69002B321FC35F38FF1B029DED0F2FD5578",
+    "Key": "653E919D916DBC89AEFB1C8C5B9CCD1F8480D4591EA8BABFE2E247DD0E1FAE78",
+    "Size": 285623487,
+    "Current": false
+  },
+  {
+    "Id": 0,
+    "Tag": "v0.1.0-beta.6",
+    "Comp": false,
+    "Name": "Metro2033ReduxVR-v0.1.0-beta.6.zip",
+    "Sha": "4A3E9BDF8DBEF7903A90159443198B8BA1E3961D835FCF13989B1867530FA447",
+    "Key": "FBE1230BBEA74E00B5D043DA55D092BE180294D4DEE866437D1F1EC0D804BAE4",
+    "Size": 285557937,
+    "Current": false
+  },
+  {
+    "Id": 0,
+    "Tag": "v0.1.0-beta.5",
+    "Comp": false,
+    "Name": "Metro2033ReduxVR-v0.1.0-beta.5.zip",
+    "Sha": "950E3E80114D9521B02F95D6429D425FE982DB4BA43D280D7B1E437404BB2A51",
+    "Key": "D4FB9E9451D0366132874B1B182415ECC1B086C70011AE994E8E6617BE136381",
+    "Size": 282052832,
+    "Current": false
+  },
+  {
+    "Id": 0,
+    "Tag": "v0.1.0-beta.4",
+    "Comp": false,
+    "Name": "Metro2033ReduxVR-v0.1.0-beta.4.zip",
+    "Sha": "846408685A4F7C79DCBFB536280D053815AF590CC580F609960EC2FD1E43749F",
+    "Key": "44122B18E97D64262D4DD2F5ABFEC6FBD5E6F42EFFD22068E1F5A6C8CDAC4EDD",
+    "Size": 281911006,
+    "Current": false
+  },
+  {
+    "Id": 0,
+    "Tag": "v0.1.0-beta.3",
+    "Comp": false,
+    "Name": "Metro2033ReduxVR-v0.1.0-beta.3.zip",
+    "Sha": "D8E3243295CFC2CD479115F9CEC90E8E909114EF83192ED5A6E6C66ADC2EA99D",
+    "Key": "44122B18E97D64262D4DD2F5ABFEC6FBD5E6F42EFFD22068E1F5A6C8CDAC4EDD",
+    "Size": 283898709,
+    "Current": false
+  },
+  {
+    "Id": 0,
+    "Tag": "v0.1.0-beta.2",
+    "Comp": false,
+    "Name": "Metro2033ReduxVR-v0.1.0-beta.2.zip",
+    "Sha": "46C09A203DC9436670CD7953177062D2B10F19B0BF81F488013406D72FEFDCC6",
+    "Key": "44122B18E97D64262D4DD2F5ABFEC6FBD5E6F42EFFD22068E1F5A6C8CDAC4EDD",
+    "Size": 283245255,
+    "Current": false
+  },
+  {
+    "Id": 0,
+    "Tag": "v0.1.0-beta.1",
+    "Comp": false,
+    "Name": "Metro2033ReduxVR-Beta-2026-12-06-r2.zip",
+    "Sha": "CF975EADE2C91B1967A46A3A81285A3EE2C1DE37024CF13CB26BDE5964C9968E",
+    "Key": "E765BEB5F01F2E1B75981D94D9147E7DF6330337FB977F6B0998F28DC5F8EACC",
+    "Size": 284684458,
+    "Current": false
+  },
+  {
+    "Id": 0,
+    "Tag": "v0.1.0-test.4",
+    "Comp": false,
+    "Name": "Metro2033ReduxVR-v0.1.0-test.4.zip",
+    "Sha": "07035CE9741165582505548B071431C479058E36DAC02056CA185B8A7488530E",
+    "Key": "C76FD38D68366474027F5CD3E0CB49880A4035F476230BEE1A38B9D54EEF1790",
+    "Size": 4587342,
+    "Current": false
+  },
+  {
+    "Id": 0,
+    "Tag": "v0.1.0-test.3",
+    "Comp": false,
+    "Name": "Metro2033ReduxVR-v0.1.0-test.3.zip",
+    "Sha": "31F6BAA2B1E7AF83176ED7FEA782B93581EE2D976B0A1287B03939E59A2E5F6B",
+    "Key": "D73F2FFB86CC77888146C5C818480393208C6A5944CF9C36CC3E7F1787509A59",
+    "Size": 4506598,
+    "Current": false
+  },
+  {
+    "Id": 0,
+    "Tag": "v0.1.0-test.2",
+    "Comp": false,
+    "Name": "Metro2033ReduxVR-v0.1.0-test.2.zip",
+    "Sha": "69A035775EDBC8650B2B020A4A1CB4697513ED95C35F1786A27BAD4395E65F6C",
+    "Key": "7D9EB6014D80DA7154B407A07044801DCAE4464528D19DDCA64D8D66CD6D96D9",
+    "Size": 4504820,
+    "Current": false
+  },
+  {
+    "Id": 0,
+    "Tag": "v0.1.0-test.1",
+    "Comp": false,
+    "Name": "Metro2033ReduxVR-v0.1.0-test.1.zip",
+    "Sha": "E6ED1C7C4486B735CE4D51ACAEA5A6989D40BA4546DF4FE746ECBF3EBAD25512",
+    "Key": "7D9EB6014D80DA7154B407A07044801DCAE4464528D19DDCA64D8D66CD6D96D9",
+    "Size": 4502289,
+    "Current": false
+  },
+  {
+    "Id": 4,
+    "Tag": "v0.1.0-alpha.1",
+    "Comp": false,
+    "Name": "PC2VR-v0.1.0-alpha.1.zip",
+    "Sha": "3A927F57BF046687D59725C74F0C15C2D7DAB3D21D1E520F73D7E9D90E533253",
+    "Key": "B3F7A28F608FDCC345E232E683C29F535C81507FBA255E109B53A432EC88CEA2",
+    "Size": 14253578,
+    "Current": false
+  }
+]

@@ -1,0 +1,92 @@
+D-REY MODS 1.1.0
+Portable launcher for Windows x64
+
+START HERE
+
+1. Download D-Rey-Mods-v1.1.0-win-x64.zip or a mod ZIP ending in
+   -with-D-Rey-Mods-v1.1.0.zip from D-Rey86 on GitHub. Use a trusted
+   release. Mod installers and plugins run code on your PC.
+2. Right-click the downloaded ZIP in File Explorer, choose Extract All
+   and select a short, writable location, for example D:\VR. Keep the
+   entire D-Rey Mods folder together outside all game folders. The .NET
+   desktop runtime is included. Keep Windows PowerShell 5.1 available.
+3. Open D-Rey Mods and double-click DReyMods.exe. If a copy is already
+   open, exit it first. No administrator rights are normally needed.
+4. Choose the game. If needed, use Browse and select the folder that
+   contains the game EXE. Steam shows it under Manage > Browse local files.
+   In GOG Galaxy use Manage installation > Show folder. When several copies
+   are present, check the full path before confirming a change.
+5. For a bundle, select Install included mod, Install included VR or
+   Install included Companion. Leave the ZIP inside Included zipped.
+   For the standalone launcher, Install downloads the mod from GitHub.
+   Read the confirmation carefully. Wait for the operation to finish.
+6. Start your headset runtime before playing. Play opens Steam. Play via
+   Metro opens the original Metro launcher for runtime and calibration.
+   For I Know a Guy, choose VR or flatscreen Companion, one at a time.
+
+Use Report Issues or Support My Work in the footer on any page. Both
+links open in your default browser.
+
+SUPPORTED GAMES
+
+Metro 2033 Redux Legacy 1.0.0.3 on Steam or GOG, with SteamVR or OpenXR.
+Run the Legacy game once before installing. Next Gen is unsupported.
+Supermarket Simulator, CULTIC, I Know a Guy and Planet Coaster 2 use
+Steam and OpenXR for VR. Planet Coaster 2 uses DX12. Cheeky is optional.
+Check each mod's player guide for requirements and controls. A game
+update may affect compatibility even when installation succeeds.
+
+UPDATES AND RECOVERY
+
+Choose Check for updates and open Updates. When a newer stable version
+of D-Rey Mods is available, choose Update and restart. The app verifies
+the download and launcher files, backs up changed files in Data and
+restarts in place. Keep LauncherFiles.json with the app. Failed file
+replacement or startup verification triggers rollback. If startup fails,
+use the fresh extraction instructions below. For 1.0.x, upgrade manually
+once to enable this feature. Official launcher downloads are at
+https://github.com/D-Rey86/DReyMods/releases
+
+The library checks D-Rey86 GitHub releases at startup unless disabled in
+Settings. Check for updates runs a fresh check. A saved result may be out
+of date. GitHub and Steam are separate services. The launcher does not
+install updates silently. Update, Reinstall and Uninstall require the game
+and any separate launcher to be closed. Keep the old download for recovery.
+Some updates require both the previous ZIP and the newer one. Internet
+access may be needed if the older ZIP is missing from Data.
+
+Keep Data private. It holds selections, settings, known releases, ZIPs
+and recovery files. Keep game-folder backups and installer records too.
+The launcher preserves unrecognized files and may stop on a conflict.
+If an operation fails, read Activity, close the game and rescan before
+retrying. Keep the named recovery folder. Do not overwrite an unfamiliar
+DLL or merge unrelated backups. Restore your pre-install backup if needed.
+
+MANUAL SETUP AND REMOVAL
+
+The manual installation of the launcher is the File Explorer extraction
+in steps 1 through 3. To upgrade it, exit, keep your old folder as a
+backup, extract a fresh copy and copy Data and any Included folder
+from the old launcher into the new launcher folder.
+To roll back, exit and reopen your previous folder. To remove the launcher,
+exit and remove its folder after backing up Data. Installed mods remain.
+Use Uninstall for each mod you want removed before deleting the launcher.
+
+For manual mod installation without this app, use the original player ZIP
+inside Included or obtain the standalone player ZIP from the mod's Releases
+page. Extract that inner ZIP to a separate temporary folder. Read the mod's
+README.md for the exact version, prerequisites, file destinations, settings
+and removal steps. I Know a Guy includes MANUAL-INSTALL.md in its versioned
+folder. Open Markdown files in Notepad. Back up all files that would be
+replaced, plus saves and settings, before copying. The launcher cannot
+reconstruct originals overwritten during a manual installation. Do not
+copy the outer bundle, launcher, Included or Data into a game directory.
+
+https://github.com/D-Rey86/Metro2033ReduxVR/releases
+https://github.com/D-Rey86/SupermarketSimulatorVR/releases
+https://github.com/D-Rey86/CulticVR/releases
+https://github.com/D-Rey86/IKnowAGuyVR/releases
+https://github.com/D-Rey86/PlanetCoaster2VR/releases
+
+This unofficial community project is independent of the game publishers
+and storefronts. See LICENSE.txt, NOTICES.txt and Source for redistribution.

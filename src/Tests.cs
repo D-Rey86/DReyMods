@@ -85,10 +85,10 @@ class Tests {
         Require(Walk(page).OfType<System.Windows.Controls.TextBlock>().Any(t=>t.Text=="Update and restart"),"launcher action");
         Require(Walk(page).OfType<System.Windows.Controls.TextBlock>().Any(t=>t.Text.Contains("v99.0.0")),"launcher banner");
     }
-    foreach(var (label,url) in new[]{("Report Issues","https://tinyurl.com/D-Rey-VR-Mods-Issues"),("Support My Work","https://ko-fi.com/drey813107")}){
+    foreach(var (label,url) in new[]{("Report Issues","https://tinyurl.com/D-Rey-VR-Mods-Issues"),("Support My Work","https://ko-fi.com/drey813107"),("Patreon","https://www.patreon.com/D_Rey")}){
         var link=Walk(page).OfType<System.Windows.Controls.Button>().Single(x=>System.Windows.Automation.AutomationProperties.GetName(x)==label);
         var point=link.TranslatePoint(new Point(),page);
-        Require(link.IsEnabled && link.ActualWidth>80 && point.X>=0 && point.X+link.ActualWidth<=dim.Width && point.Y+link.ActualHeight<=dim.Height,"link layout "+label);
+        Require(link.IsEnabled && link.ActualWidth>(label=="Patreon" ? 60 : 80) && link.ActualWidth>=((FrameworkElement)link.Content).DesiredSize.Width && point.X>=0 && point.X+link.ActualWidth<=dim.Width && point.Y+link.ActualHeight<=dim.Height,"link layout "+label);
         string opened=null;
         launcher.OpenLink=value=>opened=value;
         link.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));

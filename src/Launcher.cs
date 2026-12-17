@@ -189,6 +189,7 @@ class Launcher : Window
         var links = Row(
             FooterLink("Report Issues", "https://tinyurl.com/D-Rey-VR-Mods-Issues", White),
             FooterLink("Support My Work", "https://ko-fi.com/drey813107", Lime),
+            FooterLink("Patreon", "https://www.patreon.com/D_Rey", Lime),
             launcherUpdate == null ? (UIElement)Text("D-REY MODS    /    " + LauncherTag, 12, Gray, true)
                 : ButtonOf(Text("Launcher update " + launcherUpdate.Tag + " →", 14, Lime, true), () => Navigate(1), flat:true));
         var footer = Box(Columns(progress = Text(scanning ? "Scanning game folders…" : stamp + "     •     " + copies.Count(c => c.Known) + " installed", 13, Gray), links, new GridLength(1, GridUnitType.Star)), "#13161B", 13, 0);

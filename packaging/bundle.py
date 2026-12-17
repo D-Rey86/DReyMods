@@ -10,7 +10,7 @@ import tempfile
 import zipfile
 
 ROOT = "D-Rey Mods/"
-LAUNCHER = "D-Rey-Mods-v1.1.1-win-x64.zip"
+LAUNCHER = "D-Rey-Mods-v1.1.2-win-x64.zip"
 RULES = [
     ("Metro2033ReduxVR", r"Metro2033ReduxVR-v(\d+\.\d+\.\d+(?:-beta\.\d+)?)"),
     ("SupermarketSimulatorVR", r"SupermarketSimulatorVR-(\d+\.\d+\.\d+)"),
@@ -58,7 +58,7 @@ def build(mod, out, kit):
     require(reference == [sha(app)], "Use the untouched launcher release and matching checksums.")
     meta = describe(mod)
     out.mkdir(parents=True, exist_ok=True)
-    result = out / (mod.stem+"-with-D-Rey-Mods-v1.1.1.zip")
+    result = out / (mod.stem+"-with-D-Rey-Mods-v1.1.2.zip")
     digest = result.with_suffix(".zip.sha256")
     require(not result.exists() and not digest.exists(), "Output already exists. Use a clean output folder.")
     with tempfile.TemporaryDirectory(dir=out,prefix="dr-") as d:

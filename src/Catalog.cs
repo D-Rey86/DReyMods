@@ -65,7 +65,7 @@ static partial class Core
         }
         Require(best != "", "No eligible player package."); return best;
     }
-    static HttpClient Client() { var c = new HttpClient { Timeout = TimeSpan.FromMinutes(12) }; c.DefaultRequestHeaders.UserAgent.ParseAdd("DReyMods/1.1.1"); return c; }
+    static HttpClient Client() { var c = new HttpClient { Timeout = TimeSpan.FromMinutes(12) }; c.DefaultRequestHeaders.UserAgent.ParseAdd("DReyMods/1.1.2"); return c; }
     static readonly HttpClient http = Client();
     public static async Task<string> Check(int i, bool comp, bool online)
     {

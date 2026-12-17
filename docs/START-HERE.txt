@@ -1,10 +1,10 @@
-D-REY MODS 1.1.1
+D-REY MODS 1.1.2
 Portable launcher for Windows x64
 
 START HERE
 
-1. Download D-Rey-Mods-v1.1.1-win-x64.zip or a mod ZIP ending in
-   -with-D-Rey-Mods-v1.1.1.zip from D-Rey86 on GitHub. Use a trusted
+1. Download D-Rey-Mods-v1.1.2-win-x64.zip or a mod ZIP ending in
+   -with-D-Rey-Mods-v1.1.2.zip from D-Rey86 on GitHub. Use a trusted
    release. Mod installers and plugins run code on your PC.
 2. Right-click the downloaded ZIP in File Explorer, choose Extract All
    and select a short, writable location, for example D:\VR. Keep the
@@ -24,7 +24,7 @@ START HERE
    Metro opens the original Metro launcher for runtime and calibration.
    For I Know a Guy, choose VR or flatscreen Companion, one at a time.
 
-Use Report Issues or Support My Work in the footer on any page. Both
+Use Report Issues, Support My Work (Ko-fi) or Patreon in the footer. All
 links open in your default browser.
 
 SUPPORTED GAMES

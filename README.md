@@ -1,16 +1,16 @@
-# D-Rey Mods v1.1.1
+# D-Rey Mods v1.1.2
 
 A portable, self-contained Windows x64 launcher for five D-Rey86 VR mods. It detects known installations, checks GitHub for player releases and offers install, update, reinstall, uninstall and play. Metro keeps its separate launcher for runtime selection and calibration.
 
-[Report Issues](https://tinyurl.com/D-Rey-VR-Mods-Issues) · [Support My Work](https://ko-fi.com/drey813107)
+[Report Issues](https://tinyurl.com/D-Rey-VR-Mods-Issues) · [Support My Work](https://ko-fi.com/drey813107) · [Patreon](https://www.patreon.com/D_Rey)
 
 ## Downloads and setup
 
-**[Download D-Rey Mods for Windows x64](https://github.com/D-Rey86/DReyMods/releases/download/v1.1.1/D-Rey-Mods-v1.1.1-win-x64.zip)** · [All releases](https://github.com/D-Rey86/DReyMods/releases)
+**[Download D-Rey Mods for Windows x64](https://github.com/D-Rey86/DReyMods/releases/download/v1.1.2/D-Rey-Mods-v1.1.2-win-x64.zip)** · [All releases](https://github.com/D-Rey86/DReyMods/releases)
 
-- **D-Rey-Mods-v1.1.1-win-x64.zip** includes the launcher, .NET 10 desktop runtime, source and notices. Install downloads the selected mod from its GitHub release.
-- A mod asset ending in **-with-D-Rey-Mods-v1.1.1.zip** also includes that mod's original complete player ZIP. Extract the outer archive once and leave the inner ZIP intact. Select the included install option for offline setup.
-- **D-Rey-Mods-v1.1.1-source.zip** includes the launcher sources, original fallback illustrations, build scripts and tests.
+- **D-Rey-Mods-v1.1.2-win-x64.zip** includes the launcher, .NET 10 desktop runtime, source and notices. Install downloads the selected mod from its GitHub release.
+- A mod asset ending in **-with-D-Rey-Mods-v1.1.2.zip** also includes that mod's original complete player ZIP. Extract the outer archive once and leave the inner ZIP intact. Select the included install option for offline setup.
+- **D-Rey-Mods-v1.1.2-source.zip** includes the launcher sources, original fallback illustrations, build scripts and tests.
 
 Right-click the ZIP in File Explorer, choose Extract All and place the complete D-Rey Mods folder in a short, writable location outside game directories. Open DReyMods.exe. Keep the adjacent Data folder private and back it up before replacing the launcher. See [the player guide](docs/START-HERE.txt) for setup, manual installation, backups, removal and rollback.
 
@@ -22,7 +22,7 @@ Self-update is available from v1.1.0. If you have 1.0.x, close it, extract this 
 
 ## Coverage and limitations
 
-| Game | Public versions indexed in 1.1.1 |
+| Game | Public versions indexed in 1.1.2 |
 |---|---|
 | Metro 2033 Redux Legacy, Steam or GOG 1.0.0.3 | 0.1.0 tests 1–4 and betas 1–9 |
 | Supermarket Simulator | 0.1.0 |
@@ -45,7 +45,7 @@ The library labels Metro from Beta 1 and CULTIC from v1.1.0. For other VR mods t
 Use a Windows x64 PC, the .NET SDK 10.0.405, Windows PowerShell 5.1 and Python 3.11 or newer. With that SDK first on PATH, run the following from the source root. NuGet access is required for the first developer build. Use a fresh output directory.
 
 ~~~powershell
-python -B packaging/release.py Releases/v1.1.1
+python -B packaging/release.py Releases/v1.1.2
 ~~~
 
 The build publishes only from the source archive's file list. It includes .NET 10.0.16 runtime notices, the launcher source and GPLv3 license. When changing runtime versions, update the matching notices and build checks. See [the mod packaging handoff](packaging/HANDOFF.md) for the optional second release asset and its verification.

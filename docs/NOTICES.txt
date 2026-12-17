@@ -1,4 +1,4 @@
-D-Rey Mods 1.1.0
+D-Rey Mods 1.1.1
 Copyright (C) 2026 D-Rey86
 
 D-Rey Mods is free software under the GNU General Public License version 3.

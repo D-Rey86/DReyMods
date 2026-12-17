@@ -3,7 +3,7 @@
 <OutputType>WinExe</OutputType><TargetFramework>net10.0-windows</TargetFramework><UseWPF>true</UseWPF>
 <RuntimeIdentifier>win-x64</RuntimeIdentifier><SelfContained>true</SelfContained>
 <ImplicitUsings>enable</ImplicitUsings><ApplicationIcon>DR.ico</ApplicationIcon>
-<Version>1.1.0</Version><PublishSingleFile>false</PublishSingleFile>
+<Version>1.1.1</Version><PublishSingleFile>false</PublishSingleFile>
 <Company>D-Rey86</Company><Product>D-Rey Mods</Product><Description>VR mod installer and launcher</Description>
 <DebugType>none</DebugType><DebugSymbols>false</DebugSymbols>
 </PropertyGroup>

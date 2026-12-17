@@ -10,7 +10,7 @@ import tempfile
 import zipfile
 
 root = Path(__file__).resolve().parents[1]
-version = "1.1.0"
+version = "1.1.1"
 runtime = "10.0.16"
 prefix = f"D-Rey-Mods-v{version}"
 
@@ -32,7 +32,7 @@ def build(out):
     out.mkdir(exist_ok=True,parents=True)
     sdk=Path(shutil.which("dotnet")).parent
     if subprocess.check_output(["dotnet","--version"],cwd=root,text=True).strip()!="10.0.405":
-        raise ValueError("Use the pinned .NET SDK 10.0.405 for v1.1.0")
+        raise ValueError("Use the pinned .NET SDK 10.0.405 for v1.1.1")
     cache=Path(os.environ.get("NUGET_PACKAGES",Path.home()/".nuget/packages"))
     with tempfile.TemporaryDirectory(dir=out,prefix="build-") as scratch:
         work=Path(scratch)

@@ -1,10 +1,10 @@
-D-REY MODS 1.1.0
+D-REY MODS 1.1.1
 Portable launcher for Windows x64
 
 START HERE
 
-1. Download D-Rey-Mods-v1.1.0-win-x64.zip or a mod ZIP ending in
-   -with-D-Rey-Mods-v1.1.0.zip from D-Rey86 on GitHub. Use a trusted
+1. Download D-Rey-Mods-v1.1.1-win-x64.zip or a mod ZIP ending in
+   -with-D-Rey-Mods-v1.1.1.zip from D-Rey86 on GitHub. Use a trusted
    release. Mod installers and plugins run code on your PC.
 2. Right-click the downloaded ZIP in File Explorer, choose Extract All
    and select a short, writable location, for example D:\VR. Keep the
@@ -35,6 +35,15 @@ Supermarket Simulator, CULTIC, I Know a Guy and Planet Coaster 2 use
 Steam and OpenXR for VR. Planet Coaster 2 uses DX12. Cheeky is optional.
 Check each mod's player guide for requirements and controls. A game
 update may affect compatibility even when installation succeeds.
+
+OPTIONAL bHaptics VEST
+
+The library shows vest support for Metro Beta 1 onward and CULTIC v1.1.0
+onward. Check for updates to discover support in more VR mods. The label
+describes mod support and does not check for connected hardware.
+Pair your vest in bHaptics Player and leave Player running.
+For Metro, enable bHaptics Vest in Controls.
+For CULTIC, enable bHaptics TactSuit in VR Options.
 
 UPDATES AND RECOVERY
 

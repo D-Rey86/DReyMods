@@ -1,4 +1,4 @@
-# Package a mod with D-Rey Mods v1.1.0
+# Package a mod with D-Rey Mods v1.1.1
 
 Use this procedure when preparing a mod release with the universal launcher. Keep your project's own release instructions, standalone installer, source, notices and genuine manual installation path. This handoff does not authorize publication or changing any live release.
 
@@ -17,10 +17,18 @@ For each player variant prepare **two player assets** on the same release. The s
 
 Substitute your actual version. Use a new, higher vMAJOR.MINOR.PATCH tag for new bytes. Metro and Planet Coaster 2 also support numbered -beta.N tags. Use stable non-prerelease releases for the others. Keep each ZIP under 1 GiB. Never reuse a released version for changed bytes. Preserve capitalization and internal paths.
 
+## Optional bHaptics Vest label
+
+When a VR mod gains bHaptics support, include the following standalone line in the GitHub release notes and the player ZIP's README.md. Keep it in later supported releases for fresh offline installs and long release histories.
+
+`bHaptics: yes`
+
+Use the plain line without backticks. Only use it for working vest support. Omit it for Companion, planned features and controller vibration. The launcher reads the latest 100 releases per repository and remembers the first matching version in that list. Metro Beta 1 and CULTIC v1.1.0 are built in. If support is ever withdrawn, the launcher logic will need an update.
+
 ## Produce the bundle
 
 1. Finish the mod's normal build and test procedure first. Include redistributable dependencies, licenses, exact manual setup and removal steps, backup instructions and the current README.md. No dependency downloads on install or first launch. Check your project's open-source obligations. Preserve reversibility and the tested game files.
-2. Use the **clean kit** containing this file, bundle.py, SHA256SUMS.txt and D-Rey-Mods-v1.1.0-win-x64.zip. The kit is under Releases\v1.1.0 in a local launcher build or in the [packaging kit download](https://github.com/D-Rey86/DReyMods/releases/tag/v1.1.0). Keep LauncherFiles.json intact. The launcher can update itself without replacing Included or Data. Never use a Local Preview, installed launcher folder, Data folder, game directory or previous bundle as input.
+2. Use the **clean kit** containing this file, bundle.py, SHA256SUMS.txt and D-Rey-Mods-v1.1.1-win-x64.zip. The kit is under Releases\v1.1.1 in a local launcher build or in the [packaging kit download](https://github.com/D-Rey86/DReyMods/releases/tag/v1.1.1). Keep LauncherFiles.json intact. The launcher can update itself without replacing Included or Data. Never use a Local Preview, installed launcher folder, Data folder, game directory or previous bundle as input.
 3. Run the example below from the kit directory with Python 3.11+ on Windows. Replace both paths with your actual paths in your authorized workspace. Use a short build directory. This is a maintainer command, never a manual installation instruction for players.
 
 ~~~powershell
@@ -28,7 +36,7 @@ python -B .\bundle.py "D:\Example\Dist\CulticVR-1.1.0-windows-x64.zip" "D:\Examp
 ~~~
 
 4. The script checks the launcher ZIP against the kit checksum, identifies the repository and variant, computes the package manifest, builds the combined ZIP and extracts it into an isolated temporary folder. The included launcher's headless verification checks the package identity, digest, layout and primary binary. No game installer runs during that step. It refuses an existing output. If verification fails, diagnose the layout or version. Never weaken verification, add a launcher to the game payload or change the original ZIP after bundling.
-5. Expect the original filename stem followed by **-with-D-Rey-Mods-v1.1.0.zip** and a .sha256 file. Include the final bundle hash in the mod release checksums. For I Know a Guy run the tool twice, once per variant. Keep the two downloads clearly labeled.
+5. Expect the original filename stem followed by **-with-D-Rey-Mods-v1.1.1.zip** and a .sha256 file. Include the final bundle hash in the mod release checksums. For I Know a Guy run the tool twice, once per variant. Keep the two downloads clearly labeled.
 
 ## Per-project checks
 

@@ -21,7 +21,7 @@ static partial class Core
             foreach(var pkg in list)
             {
                 string mod = Path.GetFileNameWithoutExtension(pkg.Name);
-                var archive=Path.Combine(packages,mod+"-with-D-Rey-Mods-v1.1.0.zip");
+                var archive=Path.Combine(packages,mod+"-with-D-Rey-Mods-"+LauncherTag+".zip");
                 Console.WriteLine("Bundle "+mod);
                 var sandbox=Directory.CreateDirectory(Path.Combine(Data,"Case-"+pkg.Id+pkg.Comp)).FullName;
                 ZipFile.ExtractToDirectory(archive,sandbox);

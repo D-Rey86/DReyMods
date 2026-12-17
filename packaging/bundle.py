@@ -10,7 +10,7 @@ import tempfile
 import zipfile
 
 ROOT = "D-Rey Mods/"
-LAUNCHER = "D-Rey-Mods-v1.1.0-win-x64.zip"
+LAUNCHER = "D-Rey-Mods-v1.1.1-win-x64.zip"
 RULES = [
     ("Metro2033ReduxVR", r"Metro2033ReduxVR-v(\d+\.\d+\.\d+(?:-beta\.\d+)?)"),
     ("SupermarketSimulatorVR", r"SupermarketSimulatorVR-(\d+\.\d+\.\d+)"),
@@ -41,9 +41,14 @@ def describe(mod):
                 "Player ZIP already contains launcher, recovery files or repository metadata")
         prefix = mod.stem + "/" if repo == "IKnowAGuyVR" else ""
         require(prefix+"README.md" in names, "Missing mod README.md")
+        guide = z.getinfo(prefix+"README.md")
+        vest = False
+        if guide.file_size <= 1048576 and "-Companion-" not in mod.name:
+            vest = any(line.strip().lower() == "bhaptics: yes"
+                       for line in z.read(guide).decode("utf-8-sig", errors="replace").splitlines())
         if repo == "IKnowAGuyVR":
             require(prefix+"MANUAL-INSTALL.md" in names, "Missing manual guide")
-    return dict(Repository=repo, Tag="v"+match[1], Companion="-Companion-" in mod.name,
+    return dict(Vest=vest, Repository=repo, Tag="v"+match[1], Companion="-Companion-" in mod.name,
                 Name=mod.name, Sha256=sha(mod).upper(), Size=mod.stat().st_size)
 
 def build(mod, out, kit):
@@ -53,7 +58,7 @@ def build(mod, out, kit):
     require(reference == [sha(app)], "Use the untouched launcher release and matching checksums.")
     meta = describe(mod)
     out.mkdir(parents=True, exist_ok=True)
-    result = out / (mod.stem+"-with-D-Rey-Mods-v1.1.0.zip")
+    result = out / (mod.stem+"-with-D-Rey-Mods-v1.1.1.zip")
     digest = result.with_suffix(".zip.sha256")
     require(not result.exists() and not digest.exists(), "Output already exists. Use a clean output folder.")
     with tempfile.TemporaryDirectory(dir=out,prefix="dr-") as d:

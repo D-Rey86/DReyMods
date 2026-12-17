@@ -43,24 +43,41 @@ static partial class Core
         int N(int j) => int.Parse(m.Groups[j].Value);
         return new(N(1), N(2), N(3), m.Groups[4].Value switch { "test" => N(5), "alpha" => 1000000 + N(5), "beta" => 2000000 + N(5), _ => 3000000 });
     }
-    public static string Select(int i, string json, bool comp = false)
+    // Only positive declarations on eligible VR releases count. Keep the earliest
+    // matching tag regardless of GitHub ordering or later notes omitting the feature.
+    static readonly string[] VestStart = ["v0.1.0-beta.1", null, "v1.1.0", null, null];
+    internal static readonly string[] VestTags = (string[])VestStart.Clone();
+    internal static bool AnnouncesVest(string notes) => Regex.IsMatch(notes ?? "",
+        @"^[ \t]*(?:[-*+] +)?(?:\*\*)?(?:(?:added|adds|introduces) +(?:optional +)?bHaptics(?: +(?:vest|TactSuit))? +support|bHaptics(?: +(?:vest|TactSuit))? *: *(?:yes|supported|enabled)|bHaptics(?: +(?:vest|TactSuit))? +support +added)(?:\*\*)?\.?[ \t]*\r?$",
+        RegexOptions.Multiline | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+    public static string Select(int i, string json, bool comp = false) => Select(i, json, comp, out _);
+    static string Select(int i, string json, bool comp, out string vest)
     {
+        vest = VestStart[i];
         var best = ""; using var doc = JsonDocument.Parse(json);
         foreach (var r in doc.RootElement.EnumerateArray())
         {
             var offer = Asset(i, r, comp);
+            if (!comp && offer != null && (vest == null || Rank(offer.Tag) < Rank(vest)) &&
+                r.TryGetProperty("body", out var body) && body.ValueKind == JsonValueKind.String && AnnouncesVest(body.GetString()))
+                vest = offer.Tag;
             if (offer != null && Rank(offer.Tag) > Rank(best)) best = offer.Tag;
         }
         Require(best != "", "No eligible player package."); return best;
     }
-    static HttpClient Client() { var c = new HttpClient { Timeout = TimeSpan.FromMinutes(12) }; c.DefaultRequestHeaders.UserAgent.ParseAdd("DReyMods/1.1.0"); return c; }
+    static HttpClient Client() { var c = new HttpClient { Timeout = TimeSpan.FromMinutes(12) }; c.DefaultRequestHeaders.UserAgent.ParseAdd("DReyMods/1.1.1"); return c; }
     static readonly HttpClient http = Client();
     public static async Task<string> Check(int i, bool comp, bool online)
     {
+        void ReadList(string json)
+        {
+            Latest[i] = Select(i, json, comp, out var vest);
+            VestTags[i] = vest;
+        }
         string cache = Path.Combine(Data, i + ".json"), etag = cache + ".etag"; Live[i] = false;
         try
         {
-            try { if (File.Exists(cache)) Latest[i] = Select(i, File.ReadAllText(cache), comp); } catch { if (File.Exists(etag)) File.Delete(etag); }
+            try { if (File.Exists(cache)) ReadList(File.ReadAllText(cache)); } catch { if (File.Exists(etag)) File.Delete(etag); }
             if (!online) return "Saved catalog";
             using var req = new HttpRequestMessage(HttpMethod.Get, "https://api.github.com/repos/D-Rey86/" + Games[i].Repo + "/releases?per_page=100");
             if (File.Exists(cache) && File.Exists(etag)) req.Headers.TryAddWithoutValidation("If-None-Match", File.ReadAllText(etag));
@@ -68,7 +85,7 @@ static partial class Core
             using var resp = await http.SendAsync(req, timeout.Token);
             if ((int)resp.StatusCode != 304)
             {
-                resp.EnsureSuccessStatusCode(); var json = await resp.Content.ReadAsStringAsync(); Latest[i] = Select(i, json, comp);
+                resp.EnsureSuccessStatusCode(); var json = await resp.Content.ReadAsStringAsync(); ReadList(json);
                 File.WriteAllText(cache, json); File.WriteAllText(etag, resp.Headers.ETag?.ToString() ?? "");
             }
             Live[i] = true; return Latest[i];

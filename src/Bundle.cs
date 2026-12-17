@@ -1,7 +1,7 @@
 static partial class Core
 {
-    public record IncludedMod(Package Package, string File);
-    record BundleInfo(string Repository, string Tag, bool Companion, string Name, string Sha256, long Size);
+    public record IncludedMod(Package Package, string File, bool Vest = false);
+    record BundleInfo(string Repository, string Tag, bool Companion, string Name, string Sha256, long Size, bool Vest = false);
 
     // A bundle is a separate distribution. Its inner player ZIP is exactly the
     // asset served by GitHub. No installer is run during discovery or validation.
@@ -23,7 +23,7 @@ static partial class Core
             Regex.IsMatch(info.Sha256 ?? "",@"\A[A-F0-9]{64}\z"), "Incomplete included player ZIP.");
         var old = History(id,info.Companion).FirstOrDefault(p=>p.Tag==tag);
         Require(old == null || old.Sha==info.Sha256 && old.Size==info.Size, "This version already has a different ZIP. Use a new tag.");
-        return new(old ?? new Package(id,tag,info.Companion,info.Name,info.Sha256,"",info.Size,false),zip);
+        return new(old ?? new Package(id,tag,info.Companion,info.Name,info.Sha256,"",info.Size,false),zip,info.Vest && !info.Companion);
     }
 
     public static string BundleAction(Copy c, Package p)

@@ -1,4 +1,4 @@
-# D-Rey Mods v1.1.0
+# D-Rey Mods v1.1.1
 
 A portable, self-contained Windows x64 launcher for five D-Rey86 VR mods. It detects known installations, checks GitHub for player releases and offers install, update, reinstall, uninstall and play. Metro keeps its separate launcher for runtime selection and calibration.
 
@@ -6,11 +6,11 @@ A portable, self-contained Windows x64 launcher for five D-Rey86 VR mods. It det
 
 ## Downloads and setup
 
-**[Download D-Rey Mods for Windows x64](https://github.com/D-Rey86/DReyMods/releases/download/v1.1.0/D-Rey-Mods-v1.1.0-win-x64.zip)** · [All releases](https://github.com/D-Rey86/DReyMods/releases)
+**[Download D-Rey Mods for Windows x64](https://github.com/D-Rey86/DReyMods/releases/download/v1.1.1/D-Rey-Mods-v1.1.1-win-x64.zip)** · [All releases](https://github.com/D-Rey86/DReyMods/releases)
 
-- **D-Rey-Mods-v1.1.0-win-x64.zip** includes the launcher, .NET 10 desktop runtime, source and notices. Install downloads the selected mod from its GitHub release.
-- A mod asset ending in **-with-D-Rey-Mods-v1.1.0.zip** also includes that mod's original complete player ZIP. Extract the outer archive once and leave the inner ZIP intact. Select the included install option for offline setup.
-- **D-Rey-Mods-v1.1.0-source.zip** includes the launcher sources, original fallback illustrations, build scripts and tests.
+- **D-Rey-Mods-v1.1.1-win-x64.zip** includes the launcher, .NET 10 desktop runtime, source and notices. Install downloads the selected mod from its GitHub release.
+- A mod asset ending in **-with-D-Rey-Mods-v1.1.1.zip** also includes that mod's original complete player ZIP. Extract the outer archive once and leave the inner ZIP intact. Select the included install option for offline setup.
+- **D-Rey-Mods-v1.1.1-source.zip** includes the launcher sources, original fallback illustrations, build scripts and tests.
 
 Right-click the ZIP in File Explorer, choose Extract All and place the complete D-Rey Mods folder in a short, writable location outside game directories. Open DReyMods.exe. Keep the adjacent Data folder private and back it up before replacing the launcher. See [the player guide](docs/START-HERE.txt) for setup, manual installation, backups, removal and rollback.
 
@@ -18,11 +18,11 @@ Right-click the ZIP in File Explorer, choose Extract All and place the complete 
 
 Choose **Check for updates** and open **Updates**. If a newer stable launcher is available, review the release notes and select **Update and restart**. The portable app downloads the standalone Windows ZIP, verifies GitHub's SHA-256 and the file inventory, and restarts from the same folder. It keeps your Data, Included and game folders intact. Automatic startup checks can be disabled in Settings. Updates always require confirmation.
 
-This is the first version with self-update. If you have 1.0.x, close it, extract this release into a new folder and copy your old Data and optional Included folders into it. Keep the old folder for rollback. Never mix files from two launcher versions. The executable is unsigned. Only use trusted releases.
+Self-update is available from v1.1.0. If you have 1.0.x, close it, extract this release into a new folder and copy your old Data and optional Included folders into it. Keep the old folder for rollback. Never mix files from two launcher versions. The executable is unsigned. Only use trusted releases.
 
 ## Coverage and limitations
 
-| Game | Public versions indexed in 1.1.0 |
+| Game | Public versions indexed in 1.1.1 |
 |---|---|
 | Metro 2033 Redux Legacy, Steam or GOG 1.0.0.3 | 0.1.0 tests 1–4 and betas 1–9 |
 | Supermarket Simulator | 0.1.0 |
@@ -36,12 +36,16 @@ Startup checks the first 100 GitHub releases per repository unless disabled in S
 
 GitHub downloads are checked against repository, asset name, size and SHA-256. The launcher learns package fingerprints when installing new releases. A future version installed independently may need verification or an updated catalog. The bundled checksum detects damage but cannot establish publisher identity. Use trusted releases only. Mod packages can run code.
 
+### bHaptics Vest
+
+The library labels Metro from Beta 1 and CULTIC from v1.1.0. For other VR mods the launcher looks for a standalone **bHaptics: yes** line in eligible GitHub release notes during regular update checks. The saved list also works offline. Include that line in the mod README for new offline bundles. See [packaging instructions](packaging/HANDOFF.md) for details.
+
 ## Build from source
 
 Use a Windows x64 PC, the .NET SDK 10.0.405, Windows PowerShell 5.1 and Python 3.11 or newer. With that SDK first on PATH, run the following from the source root. NuGet access is required for the first developer build. Use a fresh output directory.
 
 ~~~powershell
-python -B packaging/release.py Releases/v1.1.0
+python -B packaging/release.py Releases/v1.1.1
 ~~~
 
 The build publishes only from the source archive's file list. It includes .NET 10.0.16 runtime notices, the launcher source and GPLv3 license. When changing runtime versions, update the matching notices and build checks. See [the mod packaging handoff](packaging/HANDOFF.md) for the optional second release asset and its verification.

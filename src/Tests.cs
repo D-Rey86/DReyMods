@@ -9,7 +9,13 @@ class Tests {
  if(args.Contains("--bundles")){ BundleTests(packages,args); return; }
  if(args.Contains("--manual")){ ManualTests(packages,args); return; }
  if(args.Contains("--metro")){ MetroTests(packages); return; }
-  var testImages=Directory.CreateDirectory(Path.Combine(Data,"art",Games[0].Steam.ToString())).FullName;
+  foreach(var yes in new[]{"bHaptics: yes","Features\r\n- Added bHaptics vest support.\r\n","Adds bHaptics support"})
+ Require(AnnouncesVest(yes),"missed "+yes);
+ foreach(var no in new[]{"bHaptics: no","No bHaptics support","Added bHaptics support later","bHaptics vest planned","controller haptics"})
+ Require(!AnnouncesVest(no),"false positive "+no);
+ Require(Launcher.NeedsVestUpdate(new Copy(0,"","v0.1.0-test.4",false,false,"",""),VestTags[0]) &&
+ Launcher.NeedsVestUpdate(new Copy(2,"","v1.0.0",false,false,"",""),VestTags[2]),"vest cutoffs");
+ var testImages=Directory.CreateDirectory(Path.Combine(Data,"art",Games[0].Steam.ToString())).FullName;
  File.WriteAllText(Path.Combine(testImages,"library_hero.jpg"),new string('x',200));
  Require(SteamArt.Load(Path.Combine(Data,"art")).Count==0,"corrupt fallback");
  var dirs=Discover();
@@ -19,6 +25,17 @@ class Tests {
   Require(Select(i,snapshot)==Current(i).Tag,"selection");
  var next=snapshot.Replace(Current(i).Tag[1..],"92.1.0");
  var installed=new Copy(i,Data,Current(i).Tag,false,true,"","");
+ if(i==1){
+ var entries=System.Text.Json.Nodes.JsonNode.Parse(next).AsArray();
+ var upcoming=entries.First(e=>e["tag_name"].ToString()=="v92.1.0");
+ upcoming["body"]="bHaptics: yes";
+ void LoadFixture(){File.WriteAllText(Path.Combine(Data,"1.json"),entries.ToJsonString());Check(1,false,false).GetAwaiter().GetResult();}
+ LoadFixture();Require(VestTags[1]=="v92.1.0","new vest release");
+ var later=System.Text.Json.Nodes.JsonNode.Parse(upcoming.ToJsonString().Replace("92.1.0","93.1.0"));
+ later["body"]="Fixes";entries.Insert(0,later);LoadFixture();
+ Require(VestTags[1]=="v92.1.0" && Latest[1]=="v93.1.0","preserve vest through update");
+ upcoming["draft"]=true;LoadFixture();Require(VestTags[1]==null,"draft vest");
+ }
  Latest[i]=Select(i,next);
  Require(installed.Status=="Update Available"&&Latest[i]=="v92.1.0","update detection");
  Latest[i]=Current(i).Tag;
@@ -37,6 +54,9 @@ class Tests {
  launcher.Draw();
  for(int screen=0;screen<5;screen++){ launcher.PreviewGame(screen); var panel=(FrameworkElement)launcher.Content;var dim=new Size(1360,864);
  panel.Measure(dim);panel.Arrange(new Rect(dim));panel.UpdateLayout();
+ var labels=Walk(panel).OfType<System.Windows.Controls.TextBlock>().Select(t=>t.Text).ToList();
+ Require(labels.Count(t=>t.StartsWith("bHaptics Vest") && !t.Contains("("))==2,"two vest badges");
+ Require(labels.Any(t=>t.Contains("bHaptics Player") || t.Contains("for bHaptics Vest support."))==(screen is 0 or 2),"vest details "+screen);
  var buttons=Walk(panel).OfType<System.Windows.Controls.Button>().Where(b=>b.Content is System.Windows.Controls.TextBlock).ToArray();
  foreach(string action in new[]{"Play","Install","Reinstall","Uninstall","Update"})
  Require(buttons.Any(b=>((System.Windows.Controls.TextBlock)b.Content).Text.StartsWith(action)&&(action!="Update"||((System.Windows.Controls.TextBlock)b.Content).Text.Trim()=="Update"||((System.Windows.Controls.TextBlock)b.Content).Text.StartsWith("Update to"))),"missing "+action);

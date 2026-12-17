@@ -156,6 +156,16 @@ class Launcher : Window
         Require(File.Exists(Path.Combine(root, Games[i].Exe)), "Select the folder containing " + Games[i].Exe);
         File.WriteAllText(Preference(i), root); _ = Scan();
     }
+    const string Aqua = "#79E4D3";
+    internal string VestVersion(Copy c)
+    {
+        if (c.Companion) return null;
+        string tag = VestTags[c.Id];
+        if (included?.Vest == true && included.Package.Id == c.Id &&
+            (tag == null || Rank(included.Package.Tag) < Rank(tag))) tag = included.Package.Tag;
+        return tag;
+    }
+    internal static bool NeedsVestUpdate(Copy c, string first) => c.Known && Rank(c.Tag) < Rank(first);
     static string Tone(Copy c) => c.Update || c.Block != "" || c.Tag == "Unknown" ? Amber : c.Known ? "#79DFB5" : Gray;
     internal Action<string> OpenLink { get; set; } = Open;
     Button FooterLink(string label, string url, string color)
@@ -187,7 +197,15 @@ class Launcher : Window
         foreach (var c in copies)
         {
             var pic = Art(c.Id + "t", artwork.ContainsKey(c.Id + "t") ? 116 : 66, 66); pic.Margin = Gap(0, 14);
-            var entry = Columns(pic, Stack(Text(Games[c.Id].Name, 16, White, true), Text(" ", 5), Text("●  " + c.Status, 13, Tone(c))), GridLength.Auto);
+            var summary = Stack(Text(Games[c.Id].Name, 16, White, true), Text(" ", 5), Text("●  " + c.Status, 13, Tone(c)));
+            if (VestVersion(c) is string first)
+            {
+                bool older = NeedsVestUpdate(c, first);
+                var badge = Text(older ? "bHaptics Vest  \u00b7  Update needed" : "bHaptics Vest", 13, older ? Amber : Aqua, true);
+                badge.Margin = Gap(3);
+                summary.Children.Add(badge);
+            }
+            var entry = Columns(pic, summary, GridLength.Auto);
             ((StackPanel)entry.Children[1]).VerticalAlignment = Center;
             var tile = ButtonOf(Box(entry, selected == c.Id ? "#20291E" : Panel, 13, 12, selected == c.Id ? Lime : "#2D323B"), () => { selected = c.Id; Draw(); }, false, true);
             tile.HorizontalAlignment = HorizontalAlignment.Stretch; tile.HorizontalContentAlignment = HorizontalAlignment.Stretch; list.Children.Add(tile);
@@ -289,6 +307,19 @@ class Launcher : Window
         if (c.VerifiedMetro && !c.Managed && !c.ManualMetro) info.Children.Add(Text("The launcher matches a GitHub release. The mod record is local, so only launch is enabled.", 15, Lime));
         if (c.Managed && i == 0 && c.VerifiedMetro) info.Children.Add(Text("Manage this copy here. Play opens Metro’s runtime picker.", 15, Lime));
         if (c.Update && c.Maintain && i != 0 && clean) info.Children.Add(Text("Update directly from D-Rey86/" + g.Repo + " on GitHub.", 15, Lime));
+        if (VestVersion(c) is string first)
+        {
+            bool older = NeedsVestUpdate(c, first);
+            string setup = i switch
+            {
+                0 => "Enable bHaptics Vest in Controls.",
+                2 => "Enable bHaptics TactSuit in VR Options.",
+                _ => "See the mod guide for setup."
+            };
+            info.Children.Add(Text(" ", 8));
+            info.Children.Add(Text(older ? $"Update to {first} or later for bHaptics Vest support." :
+                $"bHaptics Vest ({first}+)   \u2022   Run bHaptics Player. {setup}", 14, older ? Amber : Aqua, true));
+        }
         info.Children.Add(Text(" ", 10)); info.Children.Add(Text(g.Info, 15, Gray));
         var links = Row(ButtonOf("Release notes  ↗    ", () => Open(Url(i) + "/releases/tag/" + Latest[i]), false, true), ButtonOf("GitHub  ↗    ", () => Open(Url(i)), false, true));
         if (c.Root != "" && clean && empty) links.Children.Add(ButtonOf("Use local ZIP", () => _ = Change(c, "Install", false, true), false, true));

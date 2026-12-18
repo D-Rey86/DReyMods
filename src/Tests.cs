@@ -5,6 +5,10 @@ class Tests {
  [STAThread] static void Main(string[] args){
  var packages=Path.GetFullPath(args[0]);Data=Directory.CreateDirectory(Path.Combine(Path.GetDirectoryName(packages),"Test-"+Guid.NewGuid().ToString("N"))).FullName;
  var app=new Application();
+ if(args.Contains("--feed")){
+ try {TestFeed(packages);} finally {Directory.Delete(Data,true);}
+ return;
+ }
  if(args.Length==4 && args[1]=="--launcher"){TestLauncherUpdate(packages,args[2],args[3]);return;}
  if(args.Contains("--bundles")){ BundleTests(packages,args); return; }
  if(args.Contains("--manual")){ ManualTests(packages,args); return; }

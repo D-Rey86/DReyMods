@@ -93,7 +93,7 @@ static partial class Core
         foreach (var src in Directory.EnumerateFiles(stage, "*", SearchOption.AllDirectories))
         {
             var rel = Path.GetRelativePath(stage, src);
-            bool specific = pkg.Id == 1 ? rel.StartsWith(@"BepInEx\plugins\SupermarketSimulatorVR\", StringComparison.OrdinalIgnoreCase) :
+            bool specific = pkg.Id >= BuiltIns ? ModFile(pkg.Id,rel) : pkg.Id == 1 ? rel.StartsWith(@"BepInEx\plugins\SupermarketSimulatorVR\", StringComparison.OrdinalIgnoreCase) :
                 rel is "version.dll" or "dxgi.dll" or "launch.ps1" or "manifest.json" || rel.StartsWith(@"PC2VR\") || rel.StartsWith(@"CheekyFoveatedDLSS\");
             if (!specific || Ini(rel)) continue;
             var target = Child(root, rel);
@@ -106,13 +106,14 @@ static partial class Core
     // permitted paths from the verified package, never from a user-editable record.
     public static void Apply(Package pkg, string stage, string root, string action)
     {
-        Require(pkg.Id is 1 or 4, "Wrong installer.");
+        Require(Direct(pkg.Id), "Wrong installer.");
         var receipt = Child(root, Receipt);
         var old = action == "Install" ? null : Existing(pkg, stage, root);
         Require(action == "Install" ? !File.Exists(receipt) : old != null && old.Tag == pkg.Tag && old.Root.Equals(root, StringComparison.OrdinalIgnoreCase), "Missing or mismatched installation record.");
         var owned = new HashSet<string>(old?.Owned ?? [], StringComparer.OrdinalIgnoreCase);
         bool remove = action == "Uninstall";
         bool shared = false;
+        bool keepLoader = remove && pkg.Id >= BuiltIns && OtherPlugins(pkg.Id,root);
         if (pkg.Id == 1 && remove)
         {
             var plugins = Child(root, @"BepInEx\plugins");
@@ -124,6 +125,7 @@ static partial class Core
         foreach (string src in Directory.EnumerateFiles(stage, "*", SearchOption.AllDirectories))
         {
             var rel = Path.GetRelativePath(stage, src); var dst = Child(root, rel);
+            if (keepLoader && !ModFile(pkg.Id,rel)) continue;
             if (remove && (!owned.Contains(rel) || Ini(rel) || shared && !rel.StartsWith(@"BepInEx\plugins\SupermarketSimulatorVR\"))) continue;
             if (Ini(rel) && File.Exists(dst)) continue;
             var digest = Hash(src);
@@ -255,7 +257,7 @@ static partial class Core
         var zip = await Fetch(pkg, local, progress, token); token.ThrowIfCancellationRequested();
         progress.Report("Verifying package and game files…");
         Package previous = null;
-        if (action == "Update" && i is 1 or 4)
+        if (action == "Update" && Direct(i))
         {
             previous = History(i, false).Single(x => x.Tag == c.Tag);
             await Fetch(previous, null, progress, token);
@@ -310,7 +312,7 @@ static partial class Core
                         await RepairGuyOriginal(c,pkg,stage,local,progress,token);
                     else await RunManager(3, Child(stage, Path.GetFileNameWithoutExtension(pkg.Name)), c.Root, action == "Uninstall" ? "Uninstall" : "Install");
                     break;
-                default: if (previous != null) Upgrade(previous, pkg, stage, c.Root); else Apply(pkg, stage, c.Root, action); break;
+                default: if (previous != null) Upgrade(previous, pkg, stage, c.Root); else Apply(pkg, Payload(pkg,stage), c.Root, action); break;
             }
             var post = Inspect(i, c.Root);
             Require(action == "Uninstall" ? post.Tag == "" : (post.Managed || post.ManualMetro || (i is 2 or 3) && !c.Managed && action != "Install") && post.Tag == pkg.Tag && post.Companion == pkg.Comp, "Requested result not confirmed. Check the selected copy and installer messages.");

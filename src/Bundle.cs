@@ -9,19 +9,21 @@ static partial class Core
     {
         var folder = Child(root,"Included");
         if (!Directory.Exists(folder)) return null;
+        LoadFeedFile(Child(folder,"games.json"));
         var path = Child(folder,"package.json");
         Require(new FileInfo(path).Length is > 0 and < 8192, "Invalid bundle manifest.");
         var info = JsonSerializer.Deserialize<BundleInfo>(File.ReadAllText(path));
         int id = Array.FindIndex(Games,g=>g.Repo==info?.Repository);
         Require(id >= 0 && (id == 3 || !info.Companion), "Unknown included mod or variant.");
         var tag = info.Tag;
-        Require(Rank(tag) >= Rank(Current(id,info.Companion).Tag) &&
+        Require((id >= BuiltIns ? Stable(tag) : Rank(tag) >= Rank(Current(id,info.Companion).Tag)) &&
             (!tag.Contains('-') || (id is 0 or 4 && tag.Contains("-beta."))) &&
             info.Name == AssetName(id,tag,info.Companion), "Unsupported version or filename in bundle.");
         var zip = Child(folder,info.Name);
         Require(info.Size is > 0 and < 1073741824 && new FileInfo(zip).Length == info.Size &&
             Regex.IsMatch(info.Sha256 ?? "",@"\A[A-F0-9]{64}\z"), "Incomplete included player ZIP.");
         var old = History(id,info.Companion).FirstOrDefault(p=>p.Tag==tag);
+        Require(id < BuiltIns || old != null, "Missing catalog release.");
         Require(old == null || old.Sha==info.Sha256 && old.Size==info.Size, "This version already has a different ZIP. Use a new tag.");
         return new(old ?? new Package(id,tag,info.Companion,info.Name,info.Sha256,"",info.Size,false),zip,info.Vest && !info.Companion);
     }

@@ -14,7 +14,8 @@ class Launcher : Window
     static Thickness Gap(double t = 0, double r = 0, double b = 0, double l = 0) => new(l, t, r, b);
     static TextBlock Text(string s, double size = 15, string color = White, bool bold = false) => new() { Text = s, FontSize = size, Foreground = ColorOf(color), FontWeight = bold ? SemiBold : Normal, TextWrapping = TextWrapping.Wrap, VerticalAlignment = Center };
     internal Dictionary<string, BitmapSource> artwork = new();
-    Image Art(string name, double width = double.NaN, double height = double.NaN) => new() { Source = artwork.TryGetValue(name, out var local) ? local : new BitmapImage(new Uri($"pack://application:,,,/Art/{name}.png")), Stretch = name != "0t" && name.EndsWith("t") && artwork.ContainsKey(name) ? System.Windows.Media.Stretch.Uniform : System.Windows.Media.Stretch.UniformToFill, Width = width, Height = height };
+    static string Fallback(string name) => int.TryParse(name.TrimEnd('t'),out int id) && id>=BuiltIns ? "logo" : name;
+    Image Art(string name, double width = double.NaN, double height = double.NaN) => new() { Source = artwork.TryGetValue(name, out var local) ? local : new BitmapImage(new Uri($"pack://application:,,,/Art/{Fallback(name)}.png")), Stretch = !artwork.ContainsKey(name) && Fallback(name)=="logo" ? System.Windows.Media.Stretch.Uniform : name != "0t" && name.EndsWith("t") && artwork.ContainsKey(name) ? System.Windows.Media.Stretch.Uniform : System.Windows.Media.Stretch.UniformToFill, Width = width, Height = height };
     static StackPanel Stack(params UIElement[] items) { var p = new StackPanel(); foreach (var v in items) p.Children.Add(v); return p; }
     static WrapPanel Row(params UIElement[] items) { var p = new WrapPanel { VerticalAlignment = Center }; foreach (var v in items) p.Children.Add(v); return p; }
     static Border Box(UIElement child, string bg = Panel, double pad = 16, double radius = 12, string line = "#292E36") => new() { Child = child, Background = ColorOf(bg), Padding = new Thickness(pad), CornerRadius = new CornerRadius(radius), BorderThickness = new Thickness(1), BorderBrush = ColorOf(line) };
@@ -39,17 +40,18 @@ class Launcher : Window
         var p = new Grid(); p.ColumnDefinitions.Add(new() { Width = width }); p.ColumnDefinitions.Add(new() { Width = width.IsStar ? GridLength.Auto : new GridLength(1, GridUnitType.Star) });
         p.Children.Add(first); Grid.SetColumn(second, 1); p.Children.Add(second); return p;
     }
-    public Copy[] copies = Games.Select((_, i) => new Copy(i, "", "", false, false, "", "")).ToArray();
+    public Copy[] copies;
     List<string>[] options;
     readonly List<string> log = [];
     int selected, page;
+    double libraryOffset;
     bool scanning, busy, checking, returning;
     internal Offer launcherUpdate;
     string launcherStatus = "Check for updates to look for a newer launcher.";
     string stamp = "Local catalog";
     TextBlock progress = Text("");
     CancellationTokenSource cancellation;
-    string Preference(int i) => Path.Combine(Data, i + ".path");
+    string Preference(int i) => Path.Combine(Data, CacheId(i) + ".path");
     string Auto => Path.Combine(Data, "manual-checks");
     void Log(string line) { log.Insert(0, $"{DateTime.Now:HH:mm:ss}     {line}"); if (log.Count > 60) log.RemoveAt(60); }
     readonly IncludedMod included;
@@ -62,6 +64,8 @@ class Launcher : Window
             if (included != null) selected = included.Package.Id;
         }
         catch (Exception ex) { bundleError = "Cannot use the included ZIP. " + ex.Message; Log(bundleError); }
+        try { LoadSavedFeed(); } catch(Exception e) { Log("Saved catalog unavailable. "+e.Message); }
+        copies=Games.Select((_,i)=>Inspect(i,"")).ToArray();
         Title = "D-Rey Mods   •   Easy Installer"; Width = Math.Min(1350, SystemParameters.WorkArea.Width); Height = Math.Min(890, SystemParameters.WorkArea.Height); MinWidth = 920; MinHeight = 560;
         Background = ColorOf("#0E1014"); WindowStartupLocation = WindowStartupLocation.CenterScreen;
         Loaded += async (_, _) => { await Scan(); await CheckAll(!File.Exists(Auto)); };
@@ -77,8 +81,8 @@ class Launcher : Window
         {
             var result = await Task.Run(() =>
             {
-                var dirs = Discover(); var found = new Copy[5];
-                for (int i = 0; i < 5; i++)
+                var dirs = Discover(); var found = new Copy[Games.Length];
+                for (int i = 0; i < Games.Length; i++)
                 {
                     string saved = File.Exists(Preference(i)) ? File.ReadAllText(Preference(i)) : "";
                     bool valid = Path.IsPathFullyQualified(saved) && File.Exists(Path.Combine(saved, Games[i].Exe));
@@ -94,11 +98,25 @@ class Launcher : Window
     }
     async Task CheckAll(bool online)
     {
-        if (checking || busy) return; checking = true; Draw();
+        if (checking || busy || scanning) return; checking = true; Draw();
         var self = online ? CheckLauncher() : Task.CompletedTask;
-        for (int i = 0; i < 5; i++) { int j = i; var result = await Task.Run(() => Check(j, copies[j].Companion, online)); Log(Games[i].Name + "   •   " + result); }
+        if (online)
+        {
+            try {
+                var bytes=await DownloadFeed();
+                if (!scanning && !busy && MergeFeed(bytes,true))
+                {
+                    copies=Games.Select((_,j)=>j<copies.Length?copies[j]:Inspect(j,"")).ToArray();
+                    options=null;
+                    await Scan();
+                    Log($"Catalog refreshed. {Games.Length} games.");
+                }
+            }
+            catch(Exception e) { Log("Using the saved game list. "+e.Message); }
+        }
+        for (int i = 0; i < Games.Length; i++) { int j = i; var result = await Task.Run(() => Check(j, copies[j].Companion, online)); Log(Games[i].Name + "   •   " + result); }
         await self;
-        stamp = online ? $"GitHub   •   {Live.Count(x => x)}/5 checked   •   {DateTime.Now:HH:mm}" : "Local catalog";
+        stamp = online ? $"GitHub   •   {Live.Count(x => x)}/{Games.Length} checked   •   {DateTime.Now:HH:mm}" : "Local catalog";
         checking = false; Draw();
     }
     async Task CheckLauncher()
@@ -213,7 +231,17 @@ class Launcher : Window
         }
         list.Margin = Gap(0, 22);
         FrameworkElement content;
-        if (page == 0) content = Columns(list, Detail(copies[selected]), new GridLength(396));
+        if (page == 0) {
+            FrameworkElement library=list;
+            if(Games.Length>BuiltIns)
+            {
+                var scroll=new ScrollViewer { Content=list,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,MaxHeight=Math.Max(390,Height-210) };
+                scroll.ScrollChanged+=(_,e)=>{ if(e.VerticalChange!=0) libraryOffset=e.VerticalOffset; };
+                scroll.ScrollToVerticalOffset(libraryOffset);
+                library=scroll;
+            }
+            content = Columns(library, Detail(copies[selected]), new GridLength(396));
+        }
         else
         {
             var col = Stack(Text(new[] { "", "Updates", "Activity", "Settings" }[page], 27, White, true), Text(" ", 12));
@@ -237,7 +265,7 @@ class Launcher : Window
             else if (page == 2) { foreach (var l in log) col.Children.Add(Box(Text(l, 14, Gray), Panel, 12, 4)); }
             else
             {
-                var auto = new CheckBox { Content = "Check GitHub for launcher and mod updates on startup", Foreground = ColorOf(White), FontSize = 16, IsChecked = !File.Exists(Auto), Margin = Gap(18, 0, 18) };
+                var auto = new CheckBox { Content = "Check GitHub for new games and updates on startup", Foreground = ColorOf(White), FontSize = 16, IsChecked = !File.Exists(Auto), Margin = Gap(18, 0, 18) };
                 auto.Click += (_, _) => { try { if (auto.IsChecked == true) File.Delete(Auto); else File.WriteAllText(Auto, "1"); } catch (Exception e) { Error(e.Message); } };
                 col.Children.Add(Stack(auto, Text("Metro and Planet Coaster 2 include beta releases. Other games use stable releases.", 15, Gray), Text("GitHub downloads are checked against the release SHA-256 and kept for offline maintenance.", 15, Gray), Text(" ", 16), Row(ButtonOf("Open data folder", () => Open(Data)))));
             }
@@ -256,11 +284,17 @@ class Launcher : Window
     FrameworkElement Detail(Copy c)
     {
         int i = c.Id; var g = Games[i];
-        var hero = new Grid { Height = 285, ClipToBounds = true }; hero.Children.Add(Art(i.ToString()));
+        var hero = new Grid { Height = 285, ClipToBounds = true };
+        var photo=Art(i.ToString());
+        if(i>=BuiltIns && !artwork.ContainsKey(i.ToString())) {
+            photo.MaxHeight=145; photo.MaxWidth=260; photo.Opacity=.65;
+            photo.HorizontalAlignment=HorizontalAlignment.Right; photo.Margin=Gap(0,30);
+        }
+        hero.Children.Add(photo);
         hero.Children.Add(new Border { Background = new LinearGradientBrush(System.Windows.Media.Color.FromArgb(245, 9, 12, 17), System.Windows.Media.Color.FromArgb(20, 0, 0, 0), 0.0) });
-        string title = new[] { "METRO 2033", "SUPERMARKET", "CULTIC VR", "I KNOW A GUY", "PLANET COASTER 2" }[i];
-        string sub = new[] { "REDUX LEGACY VR", "SIMULATOR VR", "", c.Companion ? "FLATSCREEN COMPANION" : "SHADY LIFE SIMULATOR VR", "VR" }[i];
-        var heading = Text(title, 48, White, true); heading.FontFamily = new FontFamily("Bahnschrift");
+        string title = i>=BuiltIns ? g.Name : new[] { "METRO 2033", "SUPERMARKET", "CULTIC VR", "I KNOW A GUY", "PLANET COASTER 2" }[i];
+        string sub = i>=BuiltIns ? "" : new[] { "REDUX LEGACY VR", "SIMULATOR VR", "", c.Companion ? "FLATSCREEN COMPANION" : "SHADY LIFE SIMULATOR VR", "VR" }[i];
+        var heading = Text(title, i>=BuiltIns ? 30 : 48, White, true); heading.FontFamily = new FontFamily("Bahnschrift");
         var labels = Stack(Text(c.Companion ? "COMPANION" : "P C   V R    M O D", 13, Lime, true), Text(" ", 8), heading, Text(sub, 29, White, true), Text(" ", 12), Text(g.Requirements, 14, White, true));
         labels.VerticalAlignment = Bottom; labels.Margin = new Thickness(30); hero.Children.Add(labels);
         var actions = Row();
@@ -405,6 +439,12 @@ class Launcher : Window
     [STAThread]
     static void Main(string[] args)
     {
+        if (args is ["--verify-catalog",var file])
+        {
+            try { Require(File.Exists(file),"Missing catalog."); LoadFeedFile(file); }
+            catch { Environment.ExitCode=3; }
+            return;
+        }
         if (args is ["--verify-bundle"]) { Environment.ExitCode = VerifyBundle(); return; }
         if (args is ["--verify-launcher",var tag])
         {

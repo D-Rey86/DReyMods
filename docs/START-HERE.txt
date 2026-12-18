@@ -1,10 +1,10 @@
-D-REY MODS 1.1.2
+D-REY MODS 1.2.0
 Portable launcher for Windows x64
 
 START HERE
 
-1. Download D-Rey-Mods-v1.1.2-win-x64.zip or a mod ZIP ending in
-   -with-D-Rey-Mods-v1.1.2.zip from D-Rey86 on GitHub. Use a trusted
+1. Download D-Rey-Mods-v1.2.0-win-x64.zip or a mod ZIP ending in
+   -with-D-Rey-Mods-v1.2.0.zip from D-Rey86 on GitHub. Use a trusted
    release. Mod installers and plugins run code on your PC.
 2. Right-click the downloaded ZIP in File Explorer, choose Extract All
    and select a short, writable location, for example D:\VR. Keep the
@@ -27,7 +27,20 @@ START HERE
 Use Report Issues, Support My Work (Ko-fi) or Patreon in the footer. All
 links open in your default browser.
 
-SUPPORTED GAMES
+NEW GAMES
+
+Select Check for updates to find additional Steam games. With startup
+checks enabled the library refreshes automatically. The last valid list
+is saved in Data. Offline bundles also include their own game listing.
+If Steam cannot locate a game, use Browse and choose the folder with
+the game EXE. Follow the mod README for its exact setup and removal.
+For a catalog mod, extract the standard ZIP into a temporary folder.
+Back up your game folder, settings and saves. Copy the contents of
+payload into the game folder, preserving subfolders. Stop if files
+conflict. For manual removal, close the game and remove only files
+you added, keeping shared dependencies and restoring any backups.
+
+BUILT-IN GAMES
 
 Metro 2033 Redux Legacy 1.0.0.3 on Steam or GOG, with SteamVR or OpenXR.
 Run the Legacy game once before installing. Next Gen is unsupported.

@@ -20,19 +20,19 @@ record Copy(int Id, string Root, string Tag, bool Companion, bool Managed, strin
 }
 static partial class Core
 {
-    public static readonly Game[] Games = [
+    public static Game[] Games = [
     new("Metro 2033 Redux Legacy VR","Metro2033ReduxVR",286690,"metro.exe","Metro 2033 Redux VR.exe","Steam or GOG   •   Legacy 1.0.0.3   •   SteamVR / OpenXR","Use Metro’s launcher for runtime selection and calibration. Run Legacy once before the first install."),
  new("Supermarket Simulator VR","SupermarketSimulatorVR",2670630,"Supermarket Simulator.exe",@"BepInEx\plugins\SupermarketSimulatorVR\SupermarketSimulatorVR.dll","Steam   •   OpenXR / DX11","Includes the matching BepInEx loader and OpenXR bridge. Start your headset runtime first. Press both sticks for VR settings."),
  new("CULTIC VR","CulticVR",1684930,"CULTIC.exe",@"BepInEx\plugins\CulticVR.dll","Steam   •   Windows x64   •   OpenXR","Start your OpenXR runtime before playing. Chapter Two requires the DLC."),
  new("I Know a Guy VR","IKnowAGuyVR",4173620,"I Know a Guy.exe",@"BepInEx\plugins\IKnowAGuyVR.SubsystemProbe.dll","Steam   •   OpenXR / DX11","Choose VR for headset play or Companion for flatscreen multiplayer. Only one package can be active."),
  new("Planet Coaster 2 VR","PlanetCoaster2VR",2688950,"PlanetCoaster2.exe","version.dll","Steam   •   OpenXR / DX12","Connect your headset first. Standard play does not require DLSS. Cheeky is optional for supported NVIDIA systems.")];
     public const string CompanionKey = @"BepInEx\plugins\IKnowAGuyVR.Companion.dll";
-    public static readonly Package[] Catalog = JsonSerializer.Deserialize<Package[]>(typeof(Core).Assembly.GetManifestResourceStream("DReyMods.catalog.json"));
+    public static Package[] Catalog = JsonSerializer.Deserialize<Package[]>(typeof(Core).Assembly.GetManifestResourceStream("DReyMods.catalog.json"));
     public static string Data = Path.Combine(AppContext.BaseDirectory, "Data");
     public static Package Current(int i, bool comp = false) => Catalog.Single(p => p.Current && p.Id == i && p.Comp == comp);
-    public static readonly string[] Latest = Games.Select((g, i) => Current(i).Tag).ToArray();
-    public static readonly bool[] Live = new bool[5];
-    public static readonly string[] Steam = new string[5];
+    public static string[] Latest = Games.Select((g, i) => Current(i).Tag).ToArray();
+    public static bool[] Live = new bool[5];
+    public static string[] Steam = new string[5];
     public static string Url(int i) => "https://github.com/D-Rey86/" + Games[i].Repo;
     public static string Hash(string file) { using var f = File.OpenRead(file); return Convert.ToHexString(SHA256.HashData(f)); }
     public static void Require(bool ok, string reason) { if (!ok) throw new InvalidDataException(reason); }
@@ -46,14 +46,14 @@ static partial class Core
     // Only positive declarations on eligible VR releases count. Keep the earliest
     // matching tag regardless of GitHub ordering or later notes omitting the feature.
     static readonly string[] VestStart = ["v0.1.0-beta.1", null, "v1.1.0", null, null];
-    internal static readonly string[] VestTags = (string[])VestStart.Clone();
+    internal static string[] VestTags = (string[])VestStart.Clone();
     internal static bool AnnouncesVest(string notes) => Regex.IsMatch(notes ?? "",
         @"^[ \t]*(?:[-*+] +)?(?:\*\*)?(?:(?:added|adds|introduces) +(?:optional +)?bHaptics(?: +(?:vest|TactSuit))? +support|bHaptics(?: +(?:vest|TactSuit))? *: *(?:yes|supported|enabled)|bHaptics(?: +(?:vest|TactSuit))? +support +added)(?:\*\*)?\.?[ \t]*\r?$",
         RegexOptions.Multiline | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
     public static string Select(int i, string json, bool comp = false) => Select(i, json, comp, out _);
     static string Select(int i, string json, bool comp, out string vest)
     {
-        vest = VestStart[i];
+        vest = i < BuiltIns ? VestStart[i] : null;
         var best = ""; using var doc = JsonDocument.Parse(json);
         foreach (var r in doc.RootElement.EnumerateArray())
         {
@@ -65,16 +65,17 @@ static partial class Core
         }
         Require(best != "", "No eligible player package."); return best;
     }
-    static HttpClient Client() { var c = new HttpClient { Timeout = TimeSpan.FromMinutes(12) }; c.DefaultRequestHeaders.UserAgent.ParseAdd("DReyMods/1.1.2"); return c; }
+    static HttpClient Client() { var c = new HttpClient { Timeout = TimeSpan.FromMinutes(12) }; c.DefaultRequestHeaders.UserAgent.ParseAdd("DReyMods/1.2.0"); return c; }
     static readonly HttpClient http = Client();
     public static async Task<string> Check(int i, bool comp, bool online)
     {
         void ReadList(string json)
         {
-            Latest[i] = Select(i, json, comp, out var vest);
+            var candidate = Select(i, json, comp, out var vest);
+            Latest[i] = i >= BuiltIns && Rank(Current(i).Tag)>Rank(candidate) ? Current(i).Tag : candidate;
             VestTags[i] = vest;
         }
-        string cache = Path.Combine(Data, i + ".json"), etag = cache + ".etag"; Live[i] = false;
+        string cache = Path.Combine(Data, CacheId(i) + ".json"), etag = cache + ".etag"; Live[i] = false;
         try
         {
             try { if (File.Exists(cache)) ReadList(File.ReadAllText(cache)); } catch { if (File.Exists(etag)) File.Delete(etag); }
@@ -110,7 +111,7 @@ static partial class Core
         steamRoot ??= Registry.GetValue(@"HKEY_CURRENT_USER\Software\Valve\Steam", "SteamPath", "") as string ?? "";
         List<string> roots = [steamRoot];
         try { foreach (Match m in Regex.Matches(File.ReadAllText(Path.Combine(steamRoot, @"steamapps\libraryfolders.vdf")), "\"path\"\\s+\"([^\"]+)\"")) roots.Add(m.Groups[1].Value.Replace(@"\\", @"\")); } catch { }
-        foreach (var root in roots.Distinct()) for (int i = 0; i < 5; i++) try
+        foreach (var root in roots.Distinct()) for (int i = 0; i < Games.Length; i++) try
                 {
                     if (!Path.IsPathFullyQualified(root)) continue;
                     var apps = Path.Combine(root, "steamapps");
@@ -154,7 +155,7 @@ static partial class Core
                 previouslyRemoved = r.GetProperty("Role").ToString() == (comp ? "Companion" : "VR") && r.GetProperty("Action").ToString() == "Uninstall";
                 var stated = "v" + r.GetProperty("Version").ToString(); owned = r.GetProperty("Role").ToString() == (comp ? "Companion" : "VR") && History(i, comp).Any(p => p.Tag == stated && p.Key == hash) && r.GetProperty("Action").ToString() != "Uninstall"; if (owned) tag = stated;
             }
-            if (i is 1 or 4 && Has(record))
+            if (Direct(i) && Has(record))
             {
                 var rec = JsonSerializer.Deserialize<Record>(File.ReadAllText(Child(root, record)));
                 var recorded = History(i, false).FirstOrDefault(p => p.Tag == rec.Tag); owned = rec.Root.Equals(root, StringComparison.OrdinalIgnoreCase) && recorded != null && rec.Owned.Contains(key, StringComparer.OrdinalIgnoreCase) && (hash == "" || hash == recorded.Key); if (owned) tag = rec.Tag;
@@ -163,7 +164,7 @@ static partial class Core
             if (i == 3 && (comp && Has(g.Key) || Has(g.Key + ".disabled") || Has(CompanionKey + ".disabled"))) { owned = false; tag = "Unknown"; }
             if (i == 4 && Has("dxgi.dll") && tag == "") block = "An existing dxgi.dll needs to be checked before installing.";
             if (i is 2 or 3 && Has(record) && pkg != null && !owned && !previouslyRemoved) block = "The installation record does not match this mod. Preserved all files.";
-            if (i is 1 or 4 && Has(Receipt) && !owned) block = "Incomplete installation. Check recovery records before making changes.";
+            if (Direct(i) && Has(Receipt) && !owned) block = "Incomplete installation. Check recovery records before making changes.";
             return new(i, root, tag, comp, owned, block, Steam[i], false, repair);
         }
         catch (Exception e) { return new(i, root, "Unknown", false, false, e.Message, Steam[i]); }

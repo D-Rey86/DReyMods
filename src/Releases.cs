@@ -13,6 +13,7 @@ static partial class Core
             2 => "CulticVR-" + v + "-windows-x64",
             3 => "IKnowAGuyVR-" + (comp ? "Companion-" : "VR-") + v,
             4 => "PC2VR-" + t,
+            >= BuiltIns => Games[i].Repo + "-" + t,
             _ => throw new InvalidDataException("Unknown game.")
         }) + ".zip";
     }
@@ -22,6 +23,7 @@ static partial class Core
     public static Package Asset(int i, JsonElement release, bool comp)
     {
         string tag = release.GetProperty("tag_name").GetString();
+        if (i >= BuiltIns && !Stable(tag)) return null;
         if (Rank(tag) <= new Version(0, 0) || release.GetProperty("draft").GetBoolean() || tag.Contains("alpha") || tag.Contains("-test.")) return null;
         if ((tag.Contains('-') || release.GetProperty("prerelease").GetBoolean()) && i != 0 && i != 4) return null;
         string name = AssetName(i, tag, comp);
@@ -39,10 +41,14 @@ static partial class Core
     {
         foreach (var p in Catalog.Where(p => p.Id == id && p.Comp == comp)) yield return p;
         if (!Directory.Exists(Data)) yield break;
-        foreach (var file in Directory.EnumerateFiles(Data, $"release-{id}-{comp}-*.json"))
+        foreach (var file in Directory.EnumerateFiles(Data, $"release-{CacheId(id)}-{comp}-*.json"))
         {
             Package p;
             try { p = JsonSerializer.Deserialize<Package>(File.ReadAllText(file)); } catch { continue; }
+            if (id >= BuiltIns && p != null) {
+                if (!Stable(p.Tag) || Catalog.Any(x=>x.Id==id && x.Tag==p.Tag)) continue;
+                p=p with { Id=id };
+            }
             if (p == null || p.Id != id || p.Comp != comp || Rank(p.Tag) <= new Version(0, 0) || p.Name != AssetName(id, p.Tag, comp)
                || !Regex.IsMatch(p.Sha ?? "", "^[A-F0-9]{64}$") || !Regex.IsMatch(p.Key ?? "", "^[A-F0-9]{64}$")
                || p.Size is <= 0 or >= 1073741824) continue;
@@ -51,7 +57,7 @@ static partial class Core
     }
     static void Remember(Package p)
     {
-        string dest = Path.Combine(Data, $"release-{p.Id}-{p.Comp}-{p.Tag}.json");
+        string dest = Path.Combine(Data, $"release-{CacheId(p.Id)}-{p.Comp}-{p.Tag}.json");
         var prior = History(p.Id, p.Comp).FirstOrDefault(x => x.Tag == p.Tag);
         if (prior != null) { Require(p.Sha == prior.Sha && p.Key == prior.Key, "Release was replaced. Use a new version tag."); return; }
         File.WriteAllText(dest + ".tmp", JsonSerializer.Serialize(p));
@@ -87,6 +93,7 @@ static partial class Core
     }
     public static Package ValidateStage(Package p, string stage)
     {
+        if (p.Id >= BuiltIns) return ValidatePayload(p,stage);
         var root = p.Id == 3 ? Child(stage, Path.GetFileNameWithoutExtension(p.Name)) : stage;
         string key = p.Comp ? CompanionKey : Games[p.Id].Key;
         string main = p.Id switch { 0 when p.Tag.Contains("-test.") => @"Payload\d3d11.dll", 0 or 3 => @"payload\" + key, 2 => @"payload\CulticVR.dll", _ => key };

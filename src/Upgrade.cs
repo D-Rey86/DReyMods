@@ -5,12 +5,14 @@ static partial class Core
     // verified old ZIP. Both archives remain available for offline recovery.
     public static void Upgrade(Package previous, Package target, string stage, string root)
     {
-        Require(previous.Id == target.Id && target.Id is 1 or 4 && Rank(previous.Tag) < Rank(target.Tag), "Invalid upgrade.");
-        var oldStage = Stage(previous, Cache(previous));
+        Require(previous.Id == target.Id && Direct(target.Id) && Rank(previous.Tag) < Rank(target.Tag), "Invalid upgrade.");
+        var oldRoot = Stage(previous, Cache(previous));
         try
         {
-            ValidateStage(previous, oldStage);
+            ValidateStage(previous, oldRoot);
             ValidateStage(target, stage);
+            var oldStage=Payload(previous,oldRoot);
+            stage=Payload(target,stage);
             var receipt = Child(root, Receipt);
             var prior = Existing(previous, oldStage, root);
             Require(prior.Tag == previous.Tag && prior.Root.Equals(root, StringComparison.OrdinalIgnoreCase), "Wrong game installation.");
@@ -20,6 +22,7 @@ static partial class Core
             var files = Directory.EnumerateFiles(stage, "*", SearchOption.AllDirectories).Select(f => Path.GetRelativePath(stage, f));
             var paths = files.Union(Directory.EnumerateFiles(oldStage, "*", SearchOption.AllDirectories).Select(f => Path.GetRelativePath(oldStage, f)), StringComparer.OrdinalIgnoreCase);
             bool shared = false;
+            bool keepLoader=previous.Id>=BuiltIns && OtherPlugins(previous.Id,root);
             if (previous.Id == 1)
             {
                 var plugins = Child(root, @"BepInEx\plugins");
@@ -38,6 +41,7 @@ static partial class Core
                 var have = File.Exists(dst) ? Hash(dst) : null;
                 if (have == want) { if (mine && have != null) next.Add(rel); continue; }
                 Require(have == null || mine && have == Hash(before), "Existing file differs. No changes made • " + rel);
+                Require(!keepLoader || ModFile(previous.Id,rel), "Another plugin may use this dependency. Check compatibility before updating "+rel);
                 if (shared && (rel.StartsWith(@"dotnet\") || rel.StartsWith(@"BepInEx\core\") || rel is "winhttp.dll" or "doorstop_config.ini" or ".doorstop_version"))
                     throw new IOException("Another plugin uses this loader. Check compatibility before updating " + rel);
                 if (want != null) next.Add(rel);
@@ -56,7 +60,7 @@ static partial class Core
             }
             finally { if (File.Exists(pending)) File.Delete(pending); }
         }
-        finally { Clean(oldStage); }
+        finally { Clean(oldRoot); }
     }
 
     // All originals are backed up and verified before the first change.

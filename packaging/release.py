@@ -10,7 +10,7 @@ import tempfile
 import zipfile
 
 root = Path(__file__).resolve().parents[1]
-version = "1.1.2"
+version = "1.2.0"
 runtime = "10.0.16"
 prefix = f"D-Rey-Mods-v{version}"
 
@@ -32,13 +32,13 @@ def build(out):
     out.mkdir(exist_ok=True,parents=True)
     sdk=Path(shutil.which("dotnet")).parent
     if subprocess.check_output(["dotnet","--version"],cwd=root,text=True).strip()!="10.0.405":
-        raise ValueError("Use the pinned .NET SDK 10.0.405 for v1.1.2")
+        raise ValueError("Use the pinned .NET SDK 10.0.405 for v1.2.0")
     cache=Path(os.environ.get("NUGET_PACKAGES",Path.home()/".nuget/packages"))
     with tempfile.TemporaryDirectory(dir=out,prefix="build-") as scratch:
         work=Path(scratch)
         src=work/"source"
         src.mkdir()
-        for pattern in ("LICENSE","README.md","docs/*.txt","packaging/*.py","packaging/*.md",
+        for pattern in ("LICENSE","README.md","catalog/games.json","docs/*.txt","packaging/*.py","packaging/*.md",
                         "src/*.cs","src/*.csproj","src/catalog.json","src/DR.ico","src/Art/*.png",
                         "src/Metro/*.ps1","src/Metro/LICENSE.txt","src/Metro/*.py","src/Metro/releases.json.gz"):
             for p in root.glob(pattern):
@@ -74,7 +74,7 @@ def build(out):
         (app/"LauncherFiles.json").write_text(json.dumps({"Tag":"v"+version,"Files":files},indent=2),encoding="utf-8")
         run(str(app/"DReyMods.exe"),"--verify-launcher","v"+version)
         archive(app,out/(prefix+"-win-x64.zip"),"D-Rey Mods")
-        for f in ("bundle.py","HANDOFF.md"):
+        for f in ("bundle.py","HANDOFF.md","register_game.py","NEW-GAMES.md"):
             shutil.copyfile(root/"packaging"/f,out/f)
     lines=[]
     for f in sorted(out.iterdir()):
